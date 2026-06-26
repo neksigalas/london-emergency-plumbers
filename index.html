@@ -34,12 +34,8 @@
   }
   nav.scrolled { padding: 0.6rem 3rem; background: rgba(5,8,15,0.97); }
 
-  .nav-logo { display: flex; align-items: center; gap: 0.7rem; font-size: 1.15rem; font-weight: 800; }
-  .nav-logo .badge {
-    background: linear-gradient(135deg, var(--orange), #fb923c);
-    color: white; padding: 0.25rem 0.6rem; border-radius: 6px;
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 1px;
-  }
+  .nav-logo { display: flex; align-items: center; gap: 0.8rem; font-size: 1.15rem; font-weight: 800; }
+  .nav-logo svg { height: 44px; width: auto; filter: drop-shadow(0 0 8px rgba(14,165,233,0.3)); }
   .nav-logo span { color: var(--cyan); }
 
   .nav-links { display: flex; gap: 2rem; }
@@ -109,7 +105,7 @@
   .orb-1 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 70%); top: 60px; left: 60px; }
   .orb-2 { width: 180px; height: 180px; background: radial-gradient(circle, rgba(249,115,22,0.25), transparent 70%); bottom: 20px; right: 20px; animation-delay: -3s; }
 
-  .center-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; font-size: 7rem; animation: iconPulse 2.5s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(14,165,233,0.6)); }
+  .center-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; animation: iconPulse 2.5s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(14,165,233,0.5)); }
 
   .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(14,165,233,0.15); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: ringExpand 3s ease-in-out infinite; }
   .ring-1 { width: 200px; height: 200px; }
@@ -252,7 +248,29 @@
 
 <nav id="nav">
   <div class="nav-logo">
-    <span class="badge">24/7</span>
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shield shape -->
+      <polygon points="60,4 110,25 110,70 60,116 10,70 10,25" fill="#0a1628" stroke="white" stroke-width="4"/>
+      <!-- Orange top banner -->
+      <path d="M10,25 Q60,12 110,25 L105,42 Q60,30 15,42 Z" fill="#f97316"/>
+      <!-- LONDON text -->
+      <text x="60" y="38" text-anchor="middle" fill="white" font-size="11" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="2">LONDON</text>
+      <!-- EMERGENCY text -->
+      <text x="60" y="62" text-anchor="middle" fill="white" font-size="14" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="1">EMERGENCY</text>
+      <!-- Orange PLUMBERS banner -->
+      <rect x="8" y="66" width="104" height="22" fill="#f97316" rx="2"/>
+      <!-- Left arrow -->
+      <polygon points="8,77 18,66 18,88" fill="#0a1628"/>
+      <!-- Right arrow -->
+      <polygon points="112,77 102,66 102,88" fill="#0a1628"/>
+      <!-- PLUMBERS text -->
+      <text x="60" y="82" text-anchor="middle" fill="white" font-size="13" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="1">PLUMBERS</text>
+      <!-- LTD text -->
+      <text x="60" y="98" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Arial,sans-serif" letter-spacing="3">LTD</text>
+      <!-- Decorative line -->
+      <line x1="30" y1="102" x2="50" y2="102" stroke="white" stroke-width="1.5"/>
+      <line x1="70" y1="102" x2="90" y2="102" stroke="white" stroke-width="1.5"/>
+    </svg>
     London Emergency <span>Plumbers</span>
   </div>
   <div class="nav-links">
@@ -294,7 +312,21 @@
       <div class="ring ring-1"></div>
       <div class="ring ring-2"></div>
       <div class="ring ring-3"></div>
-      <div class="center-icon">🔧</div>
+      <div class="center-icon">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+          <polygon points="60,4 110,25 110,70 60,116 10,70 10,25" fill="#0a1628" stroke="white" stroke-width="3"/>
+          <path d="M10,25 Q60,12 110,25 L105,42 Q60,30 15,42 Z" fill="#f97316"/>
+          <text x="60" y="38" text-anchor="middle" fill="white" font-size="11" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="2">LONDON</text>
+          <text x="60" y="62" text-anchor="middle" fill="white" font-size="14" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="1">EMERGENCY</text>
+          <rect x="8" y="66" width="104" height="22" fill="#f97316" rx="2"/>
+          <polygon points="8,77 18,66 18,88" fill="#0a1628"/>
+          <polygon points="112,77 102,66 102,88" fill="#0a1628"/>
+          <text x="60" y="82" text-anchor="middle" fill="white" font-size="13" font-weight="900" font-family="Arial Black,sans-serif" letter-spacing="1">PLUMBERS</text>
+          <text x="60" y="98" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Arial,sans-serif" letter-spacing="3">LTD</text>
+          <line x1="30" y1="102" x2="50" y2="102" stroke="white" stroke-width="1.5"/>
+          <line x1="70" y1="102" x2="90" y2="102" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
       <div class="float-card float-card-1">
         <div class="fc-label">Google Rating</div>
         <div class="fc-val">5.0 ★</div>
