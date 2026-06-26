@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Emergency Plumbers Ltd | 24/7 Emergency Plumbing</title>
+<style>
+  :root {
+    --dark: #05080f;
+    --dark2: #0a1628;
+    --navy: #0a1628;
+    --cyan: #0ea5e9;
+    --cyan2: #38bdf8;
+    --cyan-dim: rgba(14,165,233,0.12);
+    --orange: #f97316;
+    --white: #ffffff;
+    --gray: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--white); font-family: 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; }
+
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(5,8,15,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(14,165,233,0.15);
+    transition: all 0.3s;
+  }
+  nav.scrolled { padding: 0.6rem 3rem; background: rgba(5,8,15,0.97); }
+
+  .nav-logo { display: flex; align-items: center; gap: 0.7rem; font-size: 1.15rem; font-weight: 800; }
+  .nav-logo .badge {
+    background: linear-gradient(135deg, var(--orange), #fb923c);
+    color: white; padding: 0.25rem 0.6rem; border-radius: 6px;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--cyan); }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+    color: var(--dark); padding: 0.55rem 1.4rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(14,165,233,0.35);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(14,165,233,0.55); }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1; min-height: 100vh;
+    display: flex; align-items: center; padding: 8rem 3rem 4rem; gap: 4rem;
+  }
+  .hero-left { flex: 1; }
+
+  .hero-emergency {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.4);
+    color: #fb923c; padding: 0.45rem 1.1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700; margin-bottom: 1.5rem;
+    animation: fadeDown 0.6s ease both;
+    letter-spacing: 0.5px;
+  }
+  .pulse-dot { width: 8px; height: 8px; background: #f97316; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  .hero-title { font-size: clamp(2.3rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem; animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-title .line2 { background: linear-gradient(135deg, var(--cyan), var(--cyan2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-typed { font-size: 1.3rem; color: var(--gray); margin-bottom: 1.5rem; min-height: 2rem; animation: fadeUp 0.7s ease 0.2s both; }
+  .typed-cursor { color: var(--cyan); animation: blink 1s infinite; }
+
+  .hero-desc { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 500px; margin-bottom: 2rem; animation: fadeUp 0.7s ease 0.3s both; }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.4s both; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+    color: var(--dark); padding: 0.9rem 2rem; border-radius: 50px;
+    font-weight: 700; text-decoration: none; font-size: 1rem;
+    transition: all 0.3s; box-shadow: 0 4px 25px rgba(14,165,233,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(14,165,233,0.6); }
+
+  .btn-emergency {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, var(--orange), #fb923c);
+    color: white; padding: 0.9rem 2rem; border-radius: 50px;
+    font-weight: 700; text-decoration: none; font-size: 1rem;
+    transition: all 0.3s; box-shadow: 0 4px 25px rgba(249,115,22,0.4);
+    animation: emergencyGlow 2s ease-in-out infinite;
+  }
+  .btn-emergency:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(249,115,22,0.6); }
+
+  /* HERO VISUAL */
+  .hero-right { flex: 1; display: flex; justify-content: center; animation: fadeLeft 0.8s ease 0.3s both; }
+  .hero-visual { position: relative; width: 420px; height: 480px; }
+
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); animation: float 6s ease-in-out infinite; }
+  .orb-1 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 70%); top: 60px; left: 60px; }
+  .orb-2 { width: 180px; height: 180px; background: radial-gradient(circle, rgba(249,115,22,0.25), transparent 70%); bottom: 20px; right: 20px; animation-delay: -3s; }
+
+  .center-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; font-size: 7rem; animation: iconPulse 2.5s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(14,165,233,0.6)); }
+
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(14,165,233,0.15); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: ringExpand 3s ease-in-out infinite; }
+  .ring-1 { width: 200px; height: 200px; }
+  .ring-2 { width: 300px; height: 300px; animation-delay: 1s; }
+  .ring-3 { width: 400px; height: 400px; animation-delay: 2s; }
+
+  .float-card {
+    position: absolute; background: rgba(10,22,40,0.92); backdrop-filter: blur(20px);
+    border: 1px solid rgba(14,165,233,0.2); border-radius: 16px; padding: 1rem 1.3rem; z-index: 3;
+    animation: floatCard 4s ease-in-out infinite;
+  }
+  .float-card-1 { top: 30px; right: -10px; }
+  .float-card-2 { bottom: 70px; left: -20px; animation-delay: -2s; }
+  .float-card .fc-label { font-size: 0.68rem; color: var(--gray); margin-bottom: 0.3rem; }
+  .float-card .fc-val { font-size: 1.25rem; font-weight: 800; color: var(--cyan); }
+  .float-card .fc-sub { font-size: 0.75rem; color: var(--gray); }
+
+  /* STATS */
+  .stats-band {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; gap: 3rem; padding: 3rem;
+    background: linear-gradient(135deg, rgba(14,165,233,0.05), transparent);
+    border-top: 1px solid rgba(14,165,233,0.1); border-bottom: 1px solid rgba(14,165,233,0.1);
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-number { font-size: 2.8rem; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--cyan2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+  .stat-label { color: var(--gray); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* SECTIONS */
+  .section { position: relative; z-index: 1; padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--cyan-dim); color: var(--cyan); padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 0.5px; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 900; margin-bottom: 1rem; line-height: 1.2; }
+  .section-title span { background: linear-gradient(135deg, var(--cyan), var(--cyan2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-sub { color: var(--gray); font-size: 1rem; max-width: 500px; line-height: 1.6; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: rgba(10,22,40,0.7); border: 1px solid rgba(14,165,233,0.1);
+    border-radius: 20px; padding: 2rem; transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0; transition: opacity 0.4s; }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(14,165,233,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(14,165,233,0.08); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon { width: 54px; height: 54px; background: var(--cyan-dim); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.5rem; transition: all 0.4s; }
+  .service-card:hover .service-icon { background: rgba(14,165,233,0.22); transform: scale(1.1) rotate(5deg); }
+  .service-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .service-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+  .service-avail { margin-top: 1rem; color: var(--cyan); font-weight: 700; font-size: 0.82rem; }
+
+  /* WHY */
+  .why-section { position: relative; z-index: 1; padding: 6rem 3rem; background: linear-gradient(180deg, transparent, rgba(14,165,233,0.03), transparent); }
+  .why-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .why-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .why-item { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.3rem 1.5rem; background: rgba(10,22,40,0.6); border: 1px solid rgba(14,165,233,0.08); border-radius: 16px; transition: all 0.3s; }
+  .why-item:hover { border-color: rgba(14,165,233,0.25); transform: translateX(8px); }
+  .why-icon { width: 42px; height: 42px; background: var(--cyan-dim); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .why-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .why-text p { color: var(--gray); font-size: 0.87rem; line-height: 1.5; }
+
+  /* RATING PANEL */
+  .rating-panel { background: rgba(10,22,40,0.85); border: 1px solid rgba(14,165,233,0.2); border-radius: 24px; padding: 2.5rem; text-align: center; box-shadow: 0 0 60px rgba(14,165,233,0.07); }
+  .rating-big { font-size: 5rem; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--cyan2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+  .rating-stars { font-size: 1.8rem; color: #facc15; margin: 0.5rem 0; }
+  .rating-count { color: var(--gray); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .rating-sources { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .rating-source { background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.15); border-radius: 10px; padding: 0.5rem 1rem; font-size: 0.8rem; }
+  .rating-source strong { color: var(--cyan); }
+  .rating-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.8rem; font-size: 0.82rem; }
+  .bar-label { color: var(--gray); width: 38px; text-align: right; }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--cyan2)); border-radius: 3px; width: 0; transition: width 1.5s ease; }
+  .bar-pct { color: var(--gray); width: 30px; font-size: 0.78rem; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .review-card { background: rgba(10,22,40,0.8); border: 1px solid rgba(14,165,233,0.1); border-radius: 20px; padding: 1.8rem; transition: all 0.4s; }
+  .review-card:hover { transform: translateY(-5px); border-color: rgba(14,165,233,0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+  .review-source { font-size: 0.72rem; color: var(--cyan); font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.8rem; }
+  .review-quote { font-size: 2rem; color: var(--cyan); line-height: 0.5; margin-bottom: 0.8rem; opacity: 0.4; }
+  .review-text { color: var(--gray); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.3rem; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--cyan2)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--dark); font-size: 0.95rem; }
+  .review-name { font-weight: 700; font-size: 0.92rem; }
+  .review-stars { color: #facc15; font-size: 0.82rem; }
+
+  /* EMERGENCY CTA */
+  .emergency-cta {
+    position: relative; z-index: 1; text-align: center; padding: 5rem 3rem;
+    background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(14,165,233,0.05));
+    border-top: 1px solid rgba(249,115,22,0.15); border-bottom: 1px solid rgba(249,115,22,0.15);
+  }
+  .emergency-cta h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; margin-bottom: 0.8rem; }
+  .emergency-cta h2 span { color: var(--orange); }
+  .emergency-cta p { color: var(--gray); margin-bottom: 2rem; font-size: 1rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .contact-card { background: rgba(10,22,40,0.8); border: 1px solid rgba(14,165,233,0.1); border-radius: 20px; padding: 2rem; text-align: center; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+  .contact-card:hover { transform: translateY(-6px); border-color: rgba(14,165,233,0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+  .contact-card-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .contact-card h4 { font-size: 0.75rem; color: var(--gray); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-card p { font-weight: 700; font-size: 0.95rem; }
+
+  footer { position: relative; z-index: 1; text-align: center; padding: 2rem; color: var(--gray); font-size: 0.82rem; border-top: 1px solid rgba(255,255,255,0.05); }
+  footer span { color: var(--cyan); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes iconPulse { 0%, 100% { filter: drop-shadow(0 0 20px rgba(14,165,233,0.5)); } 50% { filter: drop-shadow(0 0 50px rgba(14,165,233,0.9)); } }
+  @keyframes ringExpand { 0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); } }
+  @keyframes emergencyGlow { 0%, 100% { box-shadow: 0 4px 25px rgba(249,115,22,0.4); } 50% { box-shadow: 0 4px 40px rgba(249,115,22,0.7); } }
+
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; padding: 7rem 1.5rem 3rem; gap: 2rem; }
+    .hero-right { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .why-inner { grid-template-columns: 1fr; }
+    .section { padding: 4rem 1.5rem; }
+    .stats-band { gap: 1.5rem; padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="badge">24/7</span>
+    London Emergency <span>Plumbers</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:+447778486101" class="nav-cta">🚨 Call Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-emergency">
+      <div class="pulse-dot"></div>
+      Available Right Now · London
+    </div>
+    <h1 class="hero-title">
+      London's Trusted<br>
+      <span class="line2">Emergency Plumbers</span>
+    </h1>
+    <div class="hero-typed">
+      <span id="typed"></span><span class="typed-cursor">|</span>
+    </div>
+    <p class="hero-desc">
+      Blocked drains, burst pipes, leaks — we respond fast, any time of day or night.
+      Professional engineers across London, 24 hours a day, 7 days a week.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+447778486101" class="btn-emergency">🚨 Emergency Call</a>
+      <a href="#services" class="btn-primary">Our Services →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="center-icon">🔧</div>
+      <div class="float-card float-card-1">
+        <div class="fc-label">Google Rating</div>
+        <div class="fc-val">5.0 ★</div>
+        <div class="fc-sub">10 reviews</div>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="fc-label">Response Time</div>
+        <div class="fc-val">&lt; 1 Hour</div>
+        <div class="fc-sub">Across London</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stat-item reveal">
+    <div class="stat-number" data-target="277">0</div>
+    <div class="stat-label">Verified Reviews</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number" data-target="24">0</div>
+    <div class="stat-label">Hours Available</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number" data-target="60">0</div>
+    <div class="stat-label">Min Avg Response</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number" data-target="5">0</div>
+    <div class="stat-label">★ Google Rating</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="reveal">
+    <div class="section-tag">WHAT WE DO</div>
+    <h2 class="section-title">Emergency <span>Plumbing Services</span></h2>
+    <p class="section-sub">From burst pipes at 3am to blocked drains on a Sunday — we're always there.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">💧</div>
+      <div class="service-name">Emergency Leak Repairs</div>
+      <p class="service-desc">Burst pipes, leaking joints, flooding — we locate and fix leaks fast before serious damage occurs.</p>
+      <div class="service-avail">⚡ Available 24/7</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚿</div>
+      <div class="service-name">Blocked Drains & Toilets</div>
+      <p class="service-desc">Powerful jetting and specialist tools to clear any blockage — sinks, toilets, showers, and stacks.</p>
+      <div class="service-avail">⚡ Same-day service</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔩</div>
+      <div class="service-name">Pipe Repairs & Replacement</div>
+      <p class="service-desc">Damaged or corroded pipes repaired or replaced correctly, with lasting results.</p>
+      <div class="service-avail">⚡ Fast response</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌊</div>
+      <div class="service-name">Drainage Cleaning</div>
+      <p class="service-desc">High-pressure water jetting for drains, gutters and sewers. CCTV surveys available.</p>
+      <div class="service-avail">⚡ Professional equipment</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔥</div>
+      <div class="service-name">Boiler & Heating</div>
+      <p class="service-desc">Boiler faults, no hot water, radiator issues — our engineers handle all heating emergencies.</p>
+      <div class="service-avail">⚡ Gas Safe registered</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚨</div>
+      <div class="service-name">24/7 Emergency Callouts</div>
+      <p class="service-desc">Plumbing crisis at 2am? We answer the phone and dispatch an engineer immediately.</p>
+      <div class="service-avail">⚡ Always available</div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="why">
+  <div class="why-inner">
+    <div>
+      <div class="reveal">
+        <div class="section-tag">WHY CHOOSE US</div>
+        <h2 class="section-title">London's <span>Most Reliable</span> Plumbers</h2>
+        <p class="section-sub">When you have a plumbing emergency, you need someone who actually picks up and shows up.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-icon">⚡</div>
+          <div class="why-text">
+            <h4>Fast Response — Any Hour</h4>
+            <p>Engineers dispatched within minutes. We've answered calls at 2am and been there before 3am.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🛡️</div>
+          <div class="why-text">
+            <h4>Fully Insured & Professional</h4>
+            <p>All engineers are vetted, insured, and trained. We treat your home with respect every time.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">💬</div>
+          <div class="why-text">
+            <h4>Clear Communication</h4>
+            <p>We explain exactly what needs doing before we start. No hidden fees, no surprises.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">✅</div>
+          <div class="why-text">
+            <h4>Job Done Right</h4>
+            <p>We don't leave until the problem is fully resolved. 277+ reviews prove it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rating-panel reveal">
+      <div class="rating-big">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">Based on 277+ verified reviews</div>
+      <div class="rating-sources">
+        <div class="rating-source">Google <strong>5.0 ★</strong></div>
+        <div class="rating-source">Trustpilot <strong>4.4 ★</strong></div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row"><span class="bar-label">5 ★</span><div class="bar-track"><div class="bar-fill" data-width="86"></div></div><span class="bar-pct">86%</span></div>
+        <div class="bar-row"><span class="bar-label">4 ★</span><div class="bar-track"><div class="bar-fill" data-width="4"></div></div><span class="bar-pct">4%</span></div>
+        <div class="bar-row"><span class="bar-label">3 ★</span><div class="bar-track"><div class="bar-fill" data-width="1"></div></div><span class="bar-pct">1%</span></div>
+        <div class="bar-row"><span class="bar-label">2 ★</span><div class="bar-track"><div class="bar-fill" data-width="1"></div></div><span class="bar-pct">&lt;1%</span></div>
+        <div class="bar-row"><span class="bar-label">1 ★</span><div class="bar-track"><div class="bar-fill" data-width="9"></div></div><span class="bar-pct">9%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="reveal">
+    <div class="section-tag">CUSTOMER REVIEWS</div>
+    <h2 class="section-title">What Our <span>Customers Say</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-source">★ GOOGLE REVIEW</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">Quick and professional — came for the work at 2:00am to fix my leak. They were so professional and kind. I cannot recommend them enough.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Afia Khan</div>
+          <div class="review-stars">★★★★★ · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-source">★ TRUSTPILOT REVIEW</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">I called in the early hours — around 02:15am — and the engineer was at my home before 03:00am. Unblocked my toilet efficiently and went about his work in a friendly manner. Excellent.</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sam</div>
+          <div class="review-stars">★★★★★ · Trustpilot</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-source">★ TRUSTPILOT REVIEW</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">Ibrahim found the leaking pipe causing water to rise into our carpet. Within 30 minutes of my call, he arrived, fixed the issue, and gave advice on drying out the house. Highly recommend!</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Stephanie</div>
+          <div class="review-stars">★★★★★ · Trustpilot</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="emergency-cta">
+  <div class="reveal">
+    <h2>Plumbing Emergency? <span>We're Ready.</span></h2>
+    <p>Don't wait — call now and we'll dispatch an engineer to you immediately.</p>
+    <a href="tel:+447778486101" class="btn-emergency" style="display:inline-flex">🚨 +44 7778 486101</a>
+  </div>
+</div>
+
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">CONTACT</div>
+    <h2 class="section-title">Reach <span>Us Anytime</span></h2>
+  </div>
+  <div class="contact-grid">
+    <a href="tel:+447778486101" class="contact-card reveal">
+      <span class="contact-card-icon">📞</span>
+      <h4>Phone</h4>
+      <p>+44 7778 486101</p>
+    </a>
+    <div class="contact-card reveal">
+      <span class="contact-card-icon">📍</span>
+      <h4>Area Covered</h4>
+      <p>All London</p>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-card-icon">🕐</span>
+      <h4>Hours</h4>
+      <p>24 Hours / 7 Days</p>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-card-icon">⚡</span>
+      <h4>Emergency</h4>
+      <p>Always Available</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 London Emergency Plumbers Ltd · All rights reserved · Built with <span>♥</span>
+</footer>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+for (let i = 0; i < 100; i++) {
+  particles.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+    r: Math.random() * 1.5 + 0.3, alpha: Math.random() * 0.4 + 0.1,
+    cyan: Math.random() > 0.6
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.cyan ? `rgba(14,165,233,${p.alpha})` : `rgba(255,255,255,${p.alpha * 0.3})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 90) { ctx.beginPath(); ctx.strokeStyle = `rgba(14,165,233,${0.07*(1-dist/90)})`; ctx.lineWidth = 0.5; ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// NAV
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); });
+
+// TYPED
+const phrases = ['We fix leaks at any hour', 'Blocked drain? We\'re coming', 'Across all of London', '30-minute response time'];
+let pi = 0, ci = 0, del = false;
+function type() {
+  const el = document.getElementById('typed'), cur = phrases[pi];
+  if (!del) { el.textContent = cur.slice(0, ci++); if (ci > cur.length) { del = true; setTimeout(type, 2000); return; } }
+  else { el.textContent = cur.slice(0, ci--); if (ci < 0) { del = false; pi = (pi+1)%phrases.length; setTimeout(type, 400); return; } }
+  setTimeout(type, del ? 45 : 75);
+}
+type();
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// COUNTERS
+function animCounter(el, target) {
+  let c = 0; const step = target / 60;
+  const suffix = target === 5 ? ' ★' : target === 60 ? ' min' : '+';
+  const iv = setInterval(() => {
+    c += step;
+    if (c >= target) { el.textContent = target + suffix; clearInterval(iv); }
+    else el.textContent = Math.floor(c) + suffix;
+  }, 20);
+}
+const cObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animCounter(e.target, parseInt(e.target.dataset.target)); cObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number').forEach(el => cObs.observe(el));
+
+// BARS
+const bObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.bar-fill').forEach(b => { b.style.width = b.dataset.width + '%'; }); bObs.unobserve(e.target); } });
+}, { threshold: 0.3 });
+const rp = document.querySelector('.rating-panel');
+if (rp) bObs.observe(rp);
+</script>
+</body>
+</html>
